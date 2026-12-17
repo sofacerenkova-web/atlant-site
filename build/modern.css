@@ -285,3 +285,37 @@ main>section.lt.lw{background:#fff!important}
 .lt .faq-more{color:var(--gold2)!important;border-color:rgba(176,138,69,.55)!important}
 /* разделитель после светлого блока */
 .seam{background:#0E1B33!important}
+/* ===== свежий синий с белым светом ===== */
+:root{--blue-fresh:radial-gradient(1100px 620px at 88% -12%,rgba(255,255,255,.16),transparent 62%),radial-gradient(900px 560px at -5% 70%,rgba(150,190,240,.12),transparent 55%),linear-gradient(180deg,#22416F 0%,#1A3560 50%,#142C52 100%)}
+.alt,.seo,.how,#komanda,.faqs{background:var(--blue-fresh)!important}
+section.band{background:linear-gradient(180deg,#142C52 0%,#10244A 100%)!important}
+.seam{background:linear-gradient(180deg,#142C52,#142C52)!important}
+.hx::after{background:linear-gradient(90deg,#10244A 0%,rgba(16,36,74,.9) 34%,rgba(22,48,90,.3) 50%,rgba(22,48,90,.2) 60%,rgba(16,36,74,.7) 74%,rgba(16,36,74,.9) 100%),linear-gradient(180deg,rgba(16,36,74,.5) 0%,transparent 22%,transparent 70%,#10244A 100%),radial-gradient(900px 500px at 50% 0%,rgba(255,255,255,.08),transparent 70%)!important}
+.hx{background:#10244A!important}
+.hw-n{background:#1A3560!important}
+.alt .tm,.seo .sk,.faqs .faq details{border-color:rgba(255,255,255,.14)!important}
+.alt .tm,.seo .sk{background:rgba(255,255,255,.06)!important}
+header#hdr.on,#hdr{background:rgba(16,36,74,.92)!important}
+footer{background:#0F2245!important}
+/* ===== меньше текста, вся информация на месте ===== */
+@media(min-width:761px){
+ #uslugi .sc p{max-height:0;overflow:hidden;opacity:0;margin:0!important;transition:max-height .5s cubic-bezier(.22,1,.36,1),opacity .4s}
+ #uslugi .sc:hover p,#uslugi .sc:focus-visible p{max-height:120px;opacity:1;margin-top:6px!important}
+}
+.sk ul{display:none!important}
+.sk p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bnt .cs p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#otzyvy .rg>*{width:clamp(300px,31vw,440px)}
+@media(max-width:760px){#otzyvy .rg>*{width:82vw}}
+html body main>section:is(.alt,.seo,.how,.faqs,#komanda){background:var(--blue-fresh)!important}
+html body main>section.band{background:linear-gradient(180deg,#142C52 0%,#10244A 100%)!important}
+html body .seam{background:#142C52!important}
+/* ===== плавный переход синий → светлый ===== */
+html body main>section#uslugi,html body main>section#keisy,html body main>section#otzyvy{
+ --tf:#142C52;--bt:#22416F;--fz:clamp(150px,22vh,230px);
+ background:linear-gradient(180deg,color-mix(in srgb,var(--tf) 100%,var(--paper)) 0%,color-mix(in srgb,var(--tf) 88%,var(--paper)) 12%,color-mix(in srgb,var(--tf) 70%,var(--paper)) 26%,color-mix(in srgb,var(--tf) 50%,var(--paper)) 42%,color-mix(in srgb,var(--tf) 32%,var(--paper)) 58%,color-mix(in srgb,var(--tf) 16%,var(--paper)) 74%,color-mix(in srgb,var(--tf) 6%,var(--paper)) 88%,color-mix(in srgb,var(--tf) 0%,var(--paper)) 100%) top/100% var(--fz) no-repeat,linear-gradient(0deg,color-mix(in srgb,var(--bt) 100%,var(--paper)) 0%,color-mix(in srgb,var(--bt) 88%,var(--paper)) 12%,color-mix(in srgb,var(--bt) 70%,var(--paper)) 26%,color-mix(in srgb,var(--bt) 50%,var(--paper)) 42%,color-mix(in srgb,var(--bt) 32%,var(--paper)) 58%,color-mix(in srgb,var(--bt) 16%,var(--paper)) 74%,color-mix(in srgb,var(--bt) 6%,var(--paper)) 88%,color-mix(in srgb,var(--bt) 0%,var(--paper)) 100%) bottom/100% var(--fz) no-repeat,var(--paper)!important;
+ padding-top:calc(var(--pad) + var(--fz) * .55)!important;padding-bottom:calc(var(--pad) + var(--fz) * .55)!important}
+html body main>section#uslugi{--tf:#10244A}
+.hx{border-bottom:0!important}
+.pc h3,.pc p,.lt .pc h3{color:#fff!important}
+@media(max-width:760px){html body main>section#uslugi,html body main>section#keisy,html body main>section#otzyvy{--fz:120px}}
