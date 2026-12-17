@@ -23,7 +23,7 @@ h3{font-weight:600}
 .lt{background:var(--paper)!important;box-shadow:none!important;outline:none!important;border-radius:0!important;margin-block:0!important;color:var(--navy)}
 .lt{--mut:#5B6475;--ln:var(--line);--ln2:var(--line)}
 .alt,.seo,section.band,.hx~section:not(.lt){background:var(--navy)!important}
-section.band{background:#0B1628!important}
+section.band{background:#0E1B33!important}
 .hero,.hx{border-radius:0!important}
 /* карточки: плоские, тонкая линия */
 .lt .fr,.lt .sc,.lt .cs,.lt .rc,.lt .rt,.lt .prc,.lt .tm{background:#fff!important;box-shadow:none!important;border:1px solid var(--line)!important;border-radius:14px!important;transform:none}
@@ -211,3 +211,11 @@ section.band{padding-top:clamp(120px,11vw,160px)!important}
 .hw-s::before{top:32px!important;bottom:auto!important;height:calc(100% - 150px)!important}
 .hw-l p{max-width:440px!important}
 .hw-f{max-width:440px}
+/* эмблема-разделитель занимает своё место и не наезжает на блоки */
+.seam{height:clamp(170px,14vw,220px)!important;background:#0E1B33!important;z-index:1!important;display:flex!important;align-items:center!important;padding:0!important;margin:0!important}
+.seam img{position:static!important;transform:none!important;width:clamp(110px,9vw,150px)!important;height:auto!important;margin:0!important}
+main>section:has(+ .seam),main>section:has(+ style + .seam){padding-bottom:var(--pad)!important}
+.seam+section.band,.seam+style+section.band{padding-top:clamp(20px,2vw,32px)!important}
+@media(max-width:760px){.seam{height:130px!important}.seam img{width:96px!important}}
+.seam::before,.seam::after{display:none!important}
+@media(min-width:761px){.seam{height:150px!important}.seam+section.band,.seam+style+section.band{padding-top:52px!important}}
