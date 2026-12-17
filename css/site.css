@@ -694,3 +694,12 @@ section.band{padding-top:clamp(120px,11vw,160px)!important}
  .ymap{height:clamp(200px,24vh,260px)!important}
 }
 @media(min-width:981px){main>section:has(+ .seam),main>section:has(+ style + .seam){padding-bottom:calc(var(--pad) + 80px)!important}}
+/* Как мы работаем: ровное выравнивание */
+.hw-l{position:static!important;top:auto!important}
+.hw2 .hw-g{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)!important;gap:clamp(40px,5vw,96px)!important;align-items:start!important}
+.hw-l .scl{margin-top:4px!important}
+.hw-s{padding-top:0!important}
+.hw-s li:first-child{padding-top:0!important}
+.hw-s::before{top:32px!important;bottom:auto!important;height:calc(100% - 150px)!important}
+.hw-l p{max-width:440px!important}
+.hw-f{max-width:440px}
