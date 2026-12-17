@@ -711,3 +711,9 @@ main>section:has(+ .seam),main>section:has(+ style + .seam){padding-bottom:var(-
 @media(max-width:760px){.seam{height:130px!important}.seam img{width:96px!important}}
 .seam::before,.seam::after{display:none!important}
 @media(min-width:761px){.seam{height:150px!important}.seam+section.band,.seam+style+section.band{padding-top:52px!important}}
+/* надпись АТЛАНТ снова видна под картой */
+section.band{padding-bottom:clamp(130px,15vw,270px)!important}
+section.band::after{bottom:-.2em!important;background:linear-gradient(180deg,rgba(197,160,89,.2),rgba(197,160,89,0) 88%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+@media(max-width:760px){section.band{padding-bottom:calc(var(--pad) + 20vw)!important}}
+main>section.band.band{padding-bottom:clamp(140px,15vw,270px)!important}
+@media(max-width:760px){main>section.band.band{padding-bottom:calc(var(--pad) + 22vw)!important}.ymap-ph small{display:none}}
