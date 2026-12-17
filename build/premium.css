@@ -31,14 +31,11 @@ body::after{content:"";position:fixed;inset:-50%;z-index:200;pointer-events:none
 .faq summary i{margin-left:auto}
 .faq summary:hover{color:var(--gl)}
 .faq details p{padding-left:48px}
-/* контакты: глубина за счёт фото Фемиды */
-section.band{position:relative;isolation:isolate}
-section.band::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--n0) 0%,rgba(12,24,48,.9) 40%,rgba(12,24,48,.75) 70%,var(--n0) 100%),linear-gradient(180deg,var(--n0),transparent 25%,transparent 75%,var(--n0)),url(IMG/hero3.jpg) 50% 30%/cover no-repeat;opacity:.9}
-/* подвал: крупная надпись-водяной знак */
-footer{overflow:hidden;padding-bottom:clamp(120px,14vw,230px)}
-footer::after{content:"АТЛАНТ";position:absolute;left:50%;bottom:-.2em;transform:translateX(-50%);font:600 clamp(90px,17vw,330px)/1 var(--sf);letter-spacing:.12em;white-space:nowrap;background:linear-gradient(180deg,rgba(197,160,89,.16),rgba(197,160,89,0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none}
+/* блок заявки: крупная надпись «АТЛАНТ» водяным знаком */
+section.band{position:relative;isolation:isolate;overflow:hidden;padding-bottom:calc(var(--pad) + clamp(70px,9vw,170px))}
+section.band::after{content:"АТЛАНТ";position:absolute;z-index:-1;left:50%;bottom:-.18em;transform:translateX(-50%);font:600 clamp(90px,17vw,330px)/1 var(--sf);letter-spacing:.12em;white-space:nowrap;background:linear-gradient(180deg,rgba(197,160,89,.2),rgba(197,160,89,0) 88%);-webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none}
 /* плавное появление при прокрутке */
 html.rv .rvi{opacity:0;transform:translateY(26px)}
 html.rv .rvi.in{opacity:1;transform:none;transition:opacity .9s cubic-bezier(.22,1,.36,1) var(--d,0ms),transform .9s cubic-bezier(.22,1,.36,1) var(--d,0ms)}
 @media (prefers-reduced-motion:reduce){html.rv .rvi{opacity:1;transform:none}.b1::after{display:none}}
-@media(max-width:760px){.rc .q{font-size:90px}.faq{padding:4px 16px}.faq summary::before{width:34px}.faq details p{padding-left:36px}.lt{outline-offset:-8px}}
+@media(max-width:760px){section.band::after{font-size:21vw;letter-spacing:.03em;bottom:-.16em}section.band{padding-bottom:calc(var(--pad) + 18vw)}.rc .q{font-size:90px}.faq{padding:4px 16px}.faq summary::before{width:34px}.faq details p{padding-left:36px}.lt{outline-offset:-8px}}
