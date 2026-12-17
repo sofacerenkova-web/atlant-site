@@ -225,3 +225,23 @@ section.band::after{bottom:-.2em!important;background:linear-gradient(180deg,rgb
 @media(max-width:760px){section.band{padding-bottom:calc(var(--pad) + 20vw)!important}}
 main>section.band.band{padding-bottom:clamp(140px,15vw,270px)!important}
 @media(max-width:760px){main>section.band.band{padding-bottom:calc(var(--pad) + 22vw)!important}.ymap-ph small{display:none}}
+/* Как мы работаем — мобильная */
+@media(max-width:980px){
+ .hw2 .hw-g{grid-template-columns:minmax(0,1fr)!important;gap:36px!important}
+ .hw-l p,.hw-f{max-width:none!important}
+}
+@media(max-width:760px){
+ .hw-l .scl{width:52px!important;height:42px!important;margin-bottom:14px!important}
+ .hw-l h2{font-size:34px!important}
+ .hw-l p{font-size:16px!important}
+ .hw-f{display:grid!important;grid-template-columns:1fr 1fr;gap:16px!important;margin:24px 0!important;padding-top:20px!important}
+ .hw-f b{font-size:30px!important}
+ .hw-f span{max-width:none!important;font-size:12.5px!important}
+ .hw-l .btn{width:100%!important;min-height:52px!important;justify-content:center;text-align:center;font-size:13px!important;padding:0 16px!important;white-space:nowrap}
+ .hw-s li{grid-template-columns:48px minmax(0,1fr)!important;gap:16px!important;padding:0 0 26px!important;margin:0!important}
+ .hw-n{width:48px!important;height:48px!important;font-size:15px!important}
+ .hw-s::before{left:23.5px!important;top:24px!important;height:calc(100% - 110px)!important}
+ .hw-s h3{font-size:24px!important;margin:8px 0 6px!important}
+ .hw-s p{font-size:15px!important}
+ .hw-s em{margin-top:10px!important;font-size:11px!important;white-space:nowrap}
+}
