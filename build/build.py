@@ -42,7 +42,7 @@ SUB_CSS = r"""
 os.makedirs(f"{ROOT}/css", exist_ok=True)
 SLCSS=open(f"{ROOT}/build/slider.css",encoding="utf-8").read()
 SLJS=open(f"{ROOT}/build/slider.js",encoding="utf-8").read()+open(f"{ROOT}/build/fx.js",encoding="utf-8").read()
-PRCSS=open(f"{ROOT}/build/premium.css",encoding="utf-8").read()+open(f"{ROOT}/build/legal.css",encoding="utf-8").read()
+PRCSS=open(f"{ROOT}/build/premium.css",encoding="utf-8").read()+open(f"{ROOT}/build/legal.css",encoding="utf-8").read()+open(f"{ROOT}/build/modern.css",encoding="utf-8").read()
 SLJS+=open(f"{ROOT}/build/consent.js",encoding="utf-8").read()
 styles=[x for x in styles if "/* ---- horizontal sliders" not in x and "/* ---- premium polish" not in x]
 open(f"{ROOT}/css/site.css", "w", encoding="utf-8").write("\n".join(styles) + SUB_CSS + SLCSS + PRCSS.replace("IMG/","../img/").replace("FONTS/","../fonts/"))
