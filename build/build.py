@@ -49,10 +49,10 @@ open(f"{ROOT}/css/site.css", "w", encoding="utf-8").write("\n".join(styles) + SU
 
 head_static = "".join(re.findall(r'<link rel="preload" href="fonts/[^>]*>', idx))
 header = re.search(r"<header id=\"hdr\">.*?</header>", idx, re.S).group(0)
-band = re.search(r"<section class=\"band\" id=\"kontakty\">.*?</section>", idx, re.S).group(0)
+band = re.search(r"<section class=\"band[^\"]*\" id=\"kontakty\">.*?</section>", idx, re.S).group(0)
 footer = re.search(r"<footer>.*?</footer>", idx, re.S).group(0)
 cbar = re.search(r"<div class=\"cbar\".*?</div></div>", idx, re.S).group(0)
-steps_sec = re.search(r"<section class=\"alt how[^\"]*\">.*?</section>", idx, re.S).group(0)
+steps_sec = re.search(r"<section class=\"[^\"]*how[^\"]*\">.*?</section>", idx, re.S).group(0)
 fav = re.search(r'<link rel="icon"[^>]*>', idx)
 fav = fav.group(0) if fav else '<link rel="icon" href="img/favicon.png">'
 
