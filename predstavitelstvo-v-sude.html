@@ -53,7 +53,7 @@
 
 <section class="lt"><div class="w">
 <div class="sh"><span class="cap">Важно знать</span><h2>Представительство в суде: на что обратить внимание</h2><div class="orn"><i></i><svg viewBox="0 0 12 12"><path d="M6 0l6 6-6 6-6-6z"/></svg><i></i></div></div>
-<div class="sg3"><article><h3>Гражданские дела под ключ</h3><p>Ведём дело от претензии до получения денег: собираем доказательства, заявляем ходатайства, участвуем в заседаниях и работаем с приставами.</p></article><article><h3>Обжалование</h3><p>Апелляционная жалоба подаётся в течение месяца со дня принятия решения в окончательной форме. Проверим решение и оценим шансы на отмену.</p></article><article><h3>Возмещение расходов</h3><p>При выигрыше расходы на юриста и госпошлину можно взыскать с проигравшей стороны.</p></article></div>
+<div class="sg3" data-hs><article><h3>Гражданские дела под ключ</h3><p>Ведём дело от претензии до получения денег: собираем доказательства, заявляем ходатайства, участвуем в заседаниях и работаем с приставами.</p></article><article><h3>Обжалование</h3><p>Апелляционная жалоба подаётся в течение месяца со дня принятия решения в окончательной форме. Проверим решение и оценим шансы на отмену.</p></article><article><h3>Возмещение расходов</h3><p>При выигрыше расходы на юриста и госпошлину можно взыскать с проигравшей стороны.</p></article></div>
 </div></section>
 
 <section class="alt"><div class="w">
@@ -63,7 +63,7 @@
 
 <section class="lt"><div class="w">
 <div class="sh"><span class="cap">Смотрите также</span><h2>Другие услуги юриста</h2><div class="orn"><i></i><svg viewBox="0 0 12 12"><path d="M6 0l6 6-6 6-6-6z"/></svg><i></i></div></div>
-<div class="pg p3"><a class="pc" href="yurist-po-dogovoram.html"><img src="img/dogovory.jpg" alt="Юрист по договорам в Красноярске" loading="lazy"><h3>Договоры и документы</h3><p>Составим договор под вашу сделку, проверим документ перед подписанием и найдём риски. Поможем расторгнуть договор и…</p><div class="pr"><em>от 3 000 ₽</em><span>Подробнее →</span></div></a><a class="pc" href="spisanie-dolgov.html"><img src="img/hero.jpg" alt="Списание долгов по кредитам в Красноярске" loading="lazy"><h3>Списание долгов</h3><p>Не всем нужно банкротство. Юрист по долгам добьётся реструктуризации, списания неустоек и штрафов, остановит…</p><div class="pr"><em>от 8 000 ₽</em><span>Подробнее →</span></div></a><a class="pc" href="soprovozhdenie-biznesa.html"><img src="img/biznes.jpg" alt="Юридическое сопровождение бизнеса" loading="lazy"><h3>Сопровождение бизнеса</h3><p>Станем юридическим отделом вашей компании: регистрация ООО и ИП, договоры с клиентами и поставщиками, претензии,…</p><div class="pr"><em>от 8 000 ₽</em><span>Подробнее →</span></div></a></div>
+<div class="pg p3" data-hs><a class="pc" href="yurist-po-dogovoram.html"><img src="img/dogovory.jpg" alt="Юрист по договорам в Красноярске" loading="lazy"><h3>Договоры и документы</h3><p>Составим договор под вашу сделку, проверим документ перед подписанием и найдём риски. Поможем расторгнуть договор и…</p><div class="pr"><em>от 3 000 ₽</em><span>Подробнее →</span></div></a><a class="pc" href="spisanie-dolgov.html"><img src="img/hero.jpg" alt="Списание долгов по кредитам в Красноярске" loading="lazy"><h3>Списание долгов</h3><p>Не всем нужно банкротство. Юрист по долгам добьётся реструктуризации, списания неустоек и штрафов, остановит…</p><div class="pr"><em>от 8 000 ₽</em><span>Подробнее →</span></div></a><a class="pc" href="soprovozhdenie-biznesa.html"><img src="img/biznes.jpg" alt="Юридическое сопровождение бизнеса" loading="lazy"><h3>Сопровождение бизнеса</h3><p>Станем юридическим отделом вашей компании: регистрация ООО и ИП, договоры с клиентами и поставщиками, претензии,…</p><div class="pr"><em>от 8 000 ₽</em><span>Подробнее →</span></div></a></div>
 </div></section>
 
 <section class="band" id="kontakty">
@@ -110,5 +110,21 @@ const cb=document.getElementById('cbar'),hero=document.querySelector('.sph'),ks=
 const io=new IntersectionObserver(es=>{es.forEach(e=>vis[e.target===hero?'h':'k']=e.isIntersecting);cb.classList.toggle('on',!vis.h&&!vis.k)},{threshold:.15});io.observe(hero);io.observe(ks);
 document.querySelectorAll('form[data-f]').forEach(x=>x.addEventListener('submit',e=>{e.preventDefault();x.classList.add('sent');x.reset()}));
 }</script>
+<script>{
+const A='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',B='<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
+const mq=matchMedia('(max-width:760px)');
+document.querySelectorAll('[data-hs]').forEach(el=>{
+ const always=el.dataset.hs==='all';
+ const nav=document.createElement('div');nav.className='hs-nav';nav.innerHTML='<button type="button" aria-label="Назад">'+A+'</button><div class="hs-bar"><i></i></div><span class="hs-ct"></span><button type="button" aria-label="Вперёд">'+B+'</button>';
+ el.after(nav);const [p,n]=nav.querySelectorAll('button'),bar=nav.querySelector('i'),ct=nav.querySelector('.hs-ct');
+ const step=()=>{const c=el.children[0];return c?c.getBoundingClientRect().width+18:el.clientWidth*.8};
+ p.onclick=()=>el.scrollBy({left:-step(),behavior:'smooth'});n.onclick=()=>el.scrollBy({left:step(),behavior:'smooth'});
+ let raf=0;const upd=()=>{raf=0;const on=always||mq.matches;el.classList.toggle('hs',on);const max=el.scrollWidth-el.clientWidth;nav.hidden=!on||max<4;if(nav.hidden)return;
+  const r=el.clientWidth/el.scrollWidth;bar.style.width=(r*100)+'%';bar.style.transform='translateX('+(el.scrollLeft/el.scrollWidth/r*100)+'%)';
+  p.disabled=el.scrollLeft<4;n.disabled=el.scrollLeft>max-4;const N=el.children.length,i=Math.min(N,Math.round(el.scrollLeft/Math.max(1,max)*(N-1))+1);ct.textContent=String(i).padStart(2,'0')+' / '+String(N).padStart(2,'0')};
+ el.addEventListener('scroll',()=>{raf||(raf=requestAnimationFrame(upd))},{passive:true});addEventListener('resize',upd);mq.addEventListener('change',upd);upd();addEventListener('load',upd);
+});
+}</script>
+
 </body>
 </html>

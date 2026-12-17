@@ -40,7 +40,10 @@ SUB_CSS = r"""
 @media(max-width:520px){.sph .ctas .btn{width:100%}.prc .row{flex-direction:column;gap:6px}}
 """
 os.makedirs(f"{ROOT}/css", exist_ok=True)
-open(f"{ROOT}/css/site.css", "w", encoding="utf-8").write("\n".join(styles) + SUB_CSS)
+SLCSS=open(f"{ROOT}/build/slider.css",encoding="utf-8").read()
+SLJS=open(f"{ROOT}/build/slider.js",encoding="utf-8").read()
+styles=[x for x in styles if "/* ---- horizontal sliders" not in x]
+open(f"{ROOT}/css/site.css", "w", encoding="utf-8").write("\n".join(styles) + SUB_CSS + SLCSS)
 
 head_static = re.search(r'(<link rel="preconnect".*?rel="stylesheet">)', idx, re.S).group(1)
 header = re.search(r"<header id=\"hdr\">.*?</header>", idx, re.S).group(0)
@@ -151,7 +154,7 @@ def page(p):
 
 <section class="lt"><div class="w">
 <div class="sh"><span class="cap">Важно знать</span><h2>{esc(p['short'])}: на что обратить внимание</h2>{ORN}</div>
-<div class="sg3">{arts}</div>
+<div class="sg3" data-hs>{arts}</div>
 </div></section>
 
 <section class="alt"><div class="w">
@@ -161,7 +164,7 @@ def page(p):
 
 <section class="lt"><div class="w">
 <div class="sh"><span class="cap">Смотрите также</span><h2>Другие услуги юриста</h2>{ORN}</div>
-<div class="pg p3">{rel}</div>
+<div class="pg p3" data-hs>{rel}</div>
 </div></section>
 
 {b}
@@ -169,6 +172,7 @@ def page(p):
 {make_footer("index.html")}
 {cbar}
 {SCRIPT}
+{SLJS}
 </body>
 </html>
 """
@@ -189,6 +193,22 @@ for t, slug in sc_map.items():
 cols = re.findall(r'(<div><h4 class="cap">(?:Услуги|&nbsp;)</h4>)(.*?)(</div>)', idx, re.S)
 idx = idx.replace("".join(cols[0]), cols[0][0] + foot_links(order[:7]) + cols[0][2])
 idx = idx.replace("".join(cols[1]), cols[1][0] + foot_links(order[7:]) + cols[1][2])
+
+# ---- index: sliders + SEO carousel ----
+def card(i,p):
+    t=p["h1"].replace(" в Красноярске","").split(":")[0]
+    li="".join(f"<li>{esc(x)}</li>" for x in p["when"][:3])
+    return f'<article class="sk"><span class="sk-n">{i:02d}</span><h3><a href="{p["slug"]}.html">{esc(t)}</a></h3><p>{esc(p["lead"])}</p><ul>{li}</ul><div class="sk-f"><em>{esc(p["price"])}</em><a href="{p["slug"]}.html">Подробнее</a></div></article>'
+cards="".join(card(i+1,p) for i,p in enumerate(PAGES))
+idx=re.sub(r'<div class="sg2">.*?</div>(\s*</div></section>)', '<div class="sg2">SEOCARDS</div>\\1', idx, count=1, flags=re.S) if '<!--seo-s-->' not in idx else idx
+idx=idx.replace('<div class="sg2">SEOCARDS</div>','<!--seo-s--><div class="seo-s" data-hs="all">SEOCARDS</div><!--seo-e-->')
+idx=re.sub(r'<!--seo-s-->.*?<!--seo-e-->', lambda m:'<!--seo-s--><div class="seo-s" data-hs="all">'+cards+'</div><!--seo-e-->', idx, flags=re.S)
+for cls in ['pg','cg','tg','rg']:
+    idx=re.sub(rf'<div class="{cls}">', f'<div class="{cls}" data-hs>', idx)
+idx=re.sub(r'<style id="v17">.*?</style>\n?','',idx,flags=re.S)
+idx=re.sub(r'<!--sljs-->.*?<!--/sljs-->\n?','',idx,flags=re.S)
+i=idx.rfind('<script>{'); idx=idx[:i]+'<style id="v17">'+SLCSS+'</style>\n'+idx[i:]
+idx=idx.replace('</body>','<!--sljs-->'+SLJS+'<!--/sljs-->\n</body>')
 open(f"{ROOT}/index.html", "w", encoding="utf-8").write(idx)
 
 # 3. sitemap + robots
