@@ -41,9 +41,10 @@ SUB_CSS = r"""
 """
 os.makedirs(f"{ROOT}/css", exist_ok=True)
 SLCSS=open(f"{ROOT}/build/slider.css",encoding="utf-8").read()
-SLJS=open(f"{ROOT}/build/slider.js",encoding="utf-8").read()
-styles=[x for x in styles if "/* ---- horizontal sliders" not in x]
-open(f"{ROOT}/css/site.css", "w", encoding="utf-8").write("\n".join(styles) + SUB_CSS + SLCSS)
+SLJS=open(f"{ROOT}/build/slider.js",encoding="utf-8").read()+open(f"{ROOT}/build/fx.js",encoding="utf-8").read()
+PRCSS=open(f"{ROOT}/build/premium.css",encoding="utf-8").read()
+styles=[x for x in styles if "/* ---- horizontal sliders" not in x and "/* ---- premium polish" not in x]
+open(f"{ROOT}/css/site.css", "w", encoding="utf-8").write("\n".join(styles) + SUB_CSS + SLCSS + PRCSS.replace("IMG/","../img/"))
 
 head_static = re.search(r'(<link rel="preconnect".*?rel="stylesheet">)', idx, re.S).group(1)
 header = re.search(r"<header id=\"hdr\">.*?</header>", idx, re.S).group(0)
@@ -205,9 +206,9 @@ idx=idx.replace('<div class="sg2">SEOCARDS</div>','<!--seo-s--><div class="seo-s
 idx=re.sub(r'<!--seo-s-->.*?<!--seo-e-->', lambda m:'<!--seo-s--><div class="seo-s" data-hs="all">'+cards+'</div><!--seo-e-->', idx, flags=re.S)
 for cls in ['pg','cg','tg','rg']:
     idx=re.sub(rf'<div class="{cls}">', f'<div class="{cls}" data-hs>', idx)
-idx=re.sub(r'<style id="v17">.*?</style>\n?','',idx,flags=re.S)
+idx=re.sub(r'<style id="v1[78]">.*?</style>\n?','',idx,flags=re.S)
 idx=re.sub(r'<!--sljs-->.*?<!--/sljs-->\n?','',idx,flags=re.S)
-i=idx.rfind('<script>{'); idx=idx[:i]+'<style id="v17">'+SLCSS+'</style>\n'+idx[i:]
+i=idx.rfind('<script>{'); idx=idx[:i]+'<style id="v17">'+SLCSS+'</style>\n<style id="v18">'+PRCSS.replace('IMG/','img/')+'</style>\n'+idx[i:]
 idx=idx.replace('</body>','<!--sljs-->'+SLJS+'<!--/sljs-->\n</body>')
 open(f"{ROOT}/index.html", "w", encoding="utf-8").write(idx)
 

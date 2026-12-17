@@ -539,6 +539,51 @@ setTimeout(()=>{document.documentElement.classList.remove('intro-on');I.classLis
  details p{padding:0 8px 18px 2px}
 }
 </style>
+<style id="v18">/* ---- premium polish ---- */
+/* плёночное зерно поверх всего сайта */
+body::after{content:"";position:fixed;inset:-50%;z-index:200;pointer-events:none;background:url(img/grain.png);opacity:.045;mix-blend-mode:overlay}
+/* тёмные секции: мягкий свет вместо плоского синего */
+.alt,.seo,section.band{background:radial-gradient(900px 300px at 50% 170px,rgba(197,160,89,.06),transparent 70%),radial-gradient(640px 420px at 82% 55%,rgba(70,110,180,.09),transparent 72%),radial-gradient(560px 420px at 15% 45%,rgba(70,110,180,.07),transparent 72%),var(--n0)}
+/* светлые листы: бумажная фактура и тонкая золотая рамка, как у документа */
+.lt{outline:1px solid rgba(154,118,54,.30);outline-offset:calc(-1*clamp(10px,1.2vw,18px))}
+.lt>.w{position:relative}
+/* заголовки секций: чуть больше воздуха и тонкие линии у надзаголовка */
+.sh .cap{display:inline-flex;align-items:center;gap:14px}
+.sh .cap::before,.sh .cap::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,currentColor)}
+.sh .cap::after{background:linear-gradient(90deg,currentColor,transparent)}
+.sh h2{letter-spacing:.045em}
+/* золотые кнопки: блик при наведении */
+.b1::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .9s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.b1:hover::after{left:130%}
+/* карточки: тонкий золотой кант при наведении и мягкий подъём */
+.cs,.rc,.tm,.sk,.rt{transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .4s}
+.cs:hover,.rc:hover,.tm:hover,.sk:hover{transform:translateY(-4px)}
+.lt .rc:hover,.lt .cs:hover{box-shadow:inset 0 0 0 1px rgba(184,149,79,.75),0 30px 50px -30px rgba(18,35,63,.45)}
+.sk:hover{box-shadow:inset 0 0 0 1px rgba(227,201,142,.6),inset 0 1px 0 rgba(255,255,255,.08),0 40px 70px -36px rgba(0,0,0,.95)}
+/* отзывы: крупная кавычка и звёзды */
+.rc{position:relative;overflow:hidden}
+.rc .q{position:absolute;right:18px;bottom:-14px;top:auto;font-size:130px;line-height:.8;height:auto;opacity:.13;transform:rotate(180deg)}
+.rc::before{content:"★★★★★";font-size:13px;letter-spacing:4px;color:#B8954F}
+/* вопросы: рамка-панель и номера */
+.faq{counter-reset:q;padding:clamp(8px,1vw,14px) clamp(20px,3vw,48px);border-radius:24px;background:linear-gradient(165deg,rgba(29,52,89,.55),rgba(12,24,48,.35));box-shadow:inset 0 0 0 1px rgba(197,160,89,.22),inset 0 1px 0 rgba(255,255,255,.05),0 50px 90px -50px rgba(0,0,0,.8)}
+.faq details:first-child{border-top:0}.faq details:last-child{border-bottom:0}
+.faq summary{justify-content:flex-start;transition:color .3s}
+.faq summary::before{counter-increment:q;content:counter(q,decimal-leading-zero);flex:none;width:44px;font:500 13px/1 'Roboto',sans-serif;letter-spacing:.14em;color:var(--g)}
+.faq summary i{margin-left:auto}
+.faq summary:hover{color:var(--gl)}
+.faq details p{padding-left:48px}
+/* контакты: глубина за счёт фото Фемиды */
+section.band{position:relative;isolation:isolate}
+section.band::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--n0) 0%,rgba(12,24,48,.9) 40%,rgba(12,24,48,.75) 70%,var(--n0) 100%),linear-gradient(180deg,var(--n0),transparent 25%,transparent 75%,var(--n0)),url(img/hero3.jpg) 50% 30%/cover no-repeat;opacity:.9}
+/* подвал: крупная надпись-водяной знак */
+footer{overflow:hidden;padding-bottom:clamp(120px,14vw,230px)}
+footer::after{content:"АТЛАНТ";position:absolute;left:50%;bottom:-.2em;transform:translateX(-50%);font:600 clamp(90px,17vw,330px)/1 var(--sf);letter-spacing:.12em;white-space:nowrap;background:linear-gradient(180deg,rgba(197,160,89,.16),rgba(197,160,89,0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none}
+/* плавное появление при прокрутке */
+html.rv .rvi{opacity:0;transform:translateY(26px)}
+html.rv .rvi.in{opacity:1;transform:none;transition:opacity .9s cubic-bezier(.22,1,.36,1) var(--d,0ms),transform .9s cubic-bezier(.22,1,.36,1) var(--d,0ms)}
+@media (prefers-reduced-motion:reduce){html.rv .rvi{opacity:1;transform:none}.b1::after{display:none}}
+@media(max-width:760px){.rc .q{font-size:90px}.faq{padding:4px 16px}.faq summary::before{width:34px}.faq details p{padding-left:36px}.lt{outline-offset:-8px}}
+</style>
 <script>{
 const h=document.getElementById('hdr');const f=()=>h.classList.toggle('on',scrollY>40);addEventListener('scroll',f,{passive:true});f();
 const cb=document.getElementById('cbar'),hero=document.querySelector('.hx'),ks=document.getElementById('kontakty');let vis={};
@@ -560,6 +605,15 @@ document.querySelectorAll('[data-hs]').forEach(el=>{
   p.disabled=el.scrollLeft<4;n.disabled=el.scrollLeft>max-4;const N=el.children.length,i=Math.min(N,Math.round(el.scrollLeft/Math.max(1,max)*(N-1))+1);ct.textContent=String(i).padStart(2,'0')+' / '+String(N).padStart(2,'0')};
  el.addEventListener('scroll',()=>{raf||(raf=requestAnimationFrame(upd))},{passive:true});addEventListener('resize',upd);mq.addEventListener('change',upd);upd();addEventListener('load',upd);
 });
+}</script>
+<script>{
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window){
+ const sel='.sh,.pc,.sc,.st,.cs,.tm,.rt,.rc,.sk,.faq,.two>*,.sg3 article,.ph-fr,.bw>*,.fg>div';
+ const els=[...document.querySelectorAll(sel)].filter(e=>!e.closest('.hx,#intro'));
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ els.forEach(e=>{const sib=[...e.parentElement.children].filter(x=>x.matches(sel));e.style.setProperty('--d',Math.min(sib.indexOf(e),6)*80+'ms');e.classList.add('rvi');io.observe(e)});
+ document.documentElement.classList.add('rv');
+}
 }</script>
 <!--/sljs-->
 </body>
