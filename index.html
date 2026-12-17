@@ -239,7 +239,7 @@ summary i{flex:none;width:36px;height:36px;border-radius:50%;box-shadow:inset 0 
 <details><summary>Можно без визита в офис?<i>+</i></summary><p>Да. Консультируем онлайн и по телефону, при необходимости юрист выезжает к вам.</p></details>
 <details><summary>Как можно оплатить?<i>+</i></summary><p>Наличными, картой, переводом, по QR коду, через банк или в рассрочку.</p></details>
 <details><summary>Где вы находитесь?<i>+</i></summary><p>Красноярск, ул. Алексеева, 17, 1 этаж. Взлётка, рядом остановка «ТСЖ Весна».</p></details>
-</div>
+</div><button type="button" class="faq-more" aria-expanded="false">Показать все вопросы</button>
 </div></section>
 
 <div class="seam" aria-hidden="true"><i></i><img src="img/logo-emblem.png" alt="" loading="lazy"><i></i></div>
@@ -454,7 +454,7 @@ html.intro-on header .logo{opacity:0}html.intro-on body{overflow:hidden}
 .lt .rc small{border-top-color:rgba(92,70,32,.15)}
 @media (prefers-reduced-motion:reduce){#intro{display:none}}
 </style>
-<script>{const I=document.getElementById('intro'),H=document.querySelector('header .logo'),L=I&&I.querySelector('.il');let seen=false;try{seen=sessionStorage.getItem('atl-intro')}catch(e){}
+<script>{const I=document.getElementById('intro'),H=document.querySelector('header .logo'),L=I&&I.querySelector('.il');let seen=false;
 const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!I||seen||red){I&&I.remove()}else{document.documentElement.classList.add('intro-on');
 const place=()=>{const r=H.getBoundingClientRect();L.style.left=r.left+'px';L.style.top=r.top+'px';const s=Math.min(2.6,(innerWidth*.8)/r.width);const cx=(innerWidth-r.width*s)/2-r.left,cy=(innerHeight-r.height*s)/2-r.top;L.style.transform=`translate(${cx}px,${cy}px) scale(${s})`};
@@ -906,6 +906,15 @@ main>section.band.band{padding-bottom:clamp(140px,15vw,270px)!important}
  .hw-s p{font-size:15px!important}
  .hw-s em{margin-top:10px!important;font-size:11px!important;white-space:nowrap}
 }
+/* FAQ на телефоне: первые три, остальные по кнопке */
+.faq-more{display:none}
+@media(max-width:760px){
+ .faq:not(.open) details:nth-of-type(n+4){display:none!important}
+ .faq-more{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:18px;min-height:50px;border-radius:10px;background:transparent;border:1px solid rgba(197,160,89,.55);color:var(--gold);font:500 13px/1 'Roboto',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+ .faq-more::after{content:"";width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .3s}
+ .faq-more[aria-expanded=true]::after{transform:rotate(-135deg) translateY(-3px)}
+}
+@media(max-width:760px){.faq summary::before{width:34px!important}.faq details p{padding-left:34px!important}.faq summary{gap:10px}}
 </style>
 <script>{
 const h=document.getElementById('hdr');const f=()=>h.classList.toggle('on',scrollY>40);addEventListener('scroll',f,{passive:true});f();
@@ -942,12 +951,13 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver
 const K='atl-ck',get=()=>{try{return localStorage.getItem(K)}catch(e){return null}},set=v=>{try{localStorage.setItem(K,v)}catch(e){}};
 const box=document.getElementById('ckb');
 const maps=()=>document.querySelectorAll('.ymap').forEach(m=>{const f=m.querySelector('iframe[data-src]');if(f){f.src=f.dataset.src;f.removeAttribute('data-src')}m.classList.add('on')});
-const v=get();if(v==='all')maps();else if(!v&&box)box.hidden=false;
+const v=get();if(v==='all')maps();else if(!v&&box){const show=()=>box.hidden=false;document.getElementById('intro')?setTimeout(show,2600):show()}
 box&&box.addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b)return;set(b.dataset.ck);box.hidden=true;if(b.dataset.ck==='all')maps()});
 document.querySelectorAll('.ymap-on').forEach(b=>{const go=e=>{e.preventDefault();e.stopPropagation();set('all');if(box)box.hidden=true;maps()};b.addEventListener('click',go);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')go(e)})});
 document.querySelectorAll('[data-cookie-reset]').forEach(a=>a.addEventListener('click',()=>{try{localStorage.removeItem(K)}catch(e){}if(box)box.hidden=false}));
 document.querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{const c=f.querySelector('.cns input');if(c&&!c.checked){e.preventDefault();e.stopImmediatePropagation();f.querySelector('.cns').classList.add('err')}},true));
 document.querySelectorAll('.cns input').forEach(i=>i.addEventListener('change',()=>i.closest('.cns').classList.remove('err')));
+document.querySelectorAll('.faq-more').forEach(b=>b.addEventListener('click',()=>{const f=b.previousElementSibling;const o=f.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Свернуть вопросы':'Показать все вопросы';if(!o)f.scrollIntoView({block:'start'})}));
 }</script><!--/sljs-->
 </body>
 </html>

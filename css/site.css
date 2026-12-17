@@ -737,3 +737,12 @@ main>section.band.band{padding-bottom:clamp(140px,15vw,270px)!important}
  .hw-s p{font-size:15px!important}
  .hw-s em{margin-top:10px!important;font-size:11px!important;white-space:nowrap}
 }
+/* FAQ на телефоне: первые три, остальные по кнопке */
+.faq-more{display:none}
+@media(max-width:760px){
+ .faq:not(.open) details:nth-of-type(n+4){display:none!important}
+ .faq-more{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:18px;min-height:50px;border-radius:10px;background:transparent;border:1px solid rgba(197,160,89,.55);color:var(--gold);font:500 13px/1 'Roboto',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+ .faq-more::after{content:"";width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .3s}
+ .faq-more[aria-expanded=true]::after{transform:rotate(-135deg) translateY(-3px)}
+}
+@media(max-width:760px){.faq summary::before{width:34px!important}.faq details p{padding-left:34px!important}.faq summary{gap:10px}}
