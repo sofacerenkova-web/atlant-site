@@ -42,11 +42,12 @@ SUB_CSS = r"""
 os.makedirs(f"{ROOT}/css", exist_ok=True)
 SLCSS=open(f"{ROOT}/build/slider.css",encoding="utf-8").read()
 SLJS=open(f"{ROOT}/build/slider.js",encoding="utf-8").read()+open(f"{ROOT}/build/fx.js",encoding="utf-8").read()
-PRCSS=open(f"{ROOT}/build/premium.css",encoding="utf-8").read()
+PRCSS=open(f"{ROOT}/build/premium.css",encoding="utf-8").read()+open(f"{ROOT}/build/legal.css",encoding="utf-8").read()
+SLJS+=open(f"{ROOT}/build/consent.js",encoding="utf-8").read()
 styles=[x for x in styles if "/* ---- horizontal sliders" not in x and "/* ---- premium polish" not in x]
-open(f"{ROOT}/css/site.css", "w", encoding="utf-8").write("\n".join(styles) + SUB_CSS + SLCSS + PRCSS.replace("IMG/","../img/"))
+open(f"{ROOT}/css/site.css", "w", encoding="utf-8").write("\n".join(styles) + SUB_CSS + SLCSS + PRCSS.replace("IMG/","../img/").replace("FONTS/","../fonts/"))
 
-head_static = re.search(r'(<link rel="preconnect".*?rel="stylesheet">)', idx, re.S).group(1)
+head_static = "".join(re.findall(r'<link rel="preload" href="fonts/[^>]*>', idx))
 header = re.search(r"<header id=\"hdr\">.*?</header>", idx, re.S).group(0)
 band = re.search(r"<section class=\"band\" id=\"kontakty\">.*?</section>", idx, re.S).group(0)
 footer = re.search(r"<footer>.*?</footer>", idx, re.S).group(0)
@@ -96,6 +97,7 @@ const io=new IntersectionObserver(es=>{es.forEach(e=>vis[e.target===hero?'h':'k'
 document.querySelectorAll('form[data-f]').forEach(x=>x.addEventListener('submit',e=>{e.preventDefault();x.classList.add('sent');x.reset()}));
 }</script>"""
 
+CKB=(re.search(r'<div class="ckb".*?</div></div>', idx, re.S) or [""])[0]
 def page(p):
     url = DOM + p["slug"] + ".html"
     steps = steps_sec
@@ -172,6 +174,7 @@ def page(p):
 </main>
 {make_footer("index.html")}
 {cbar}
+{CKB}
 {SCRIPT}
 {SLJS}
 </body>
@@ -180,6 +183,43 @@ def page(p):
 
 for p in PAGES:
     open(f"{ROOT}/{p['slug']}.html", "w", encoding="utf-8").write(page(p))
+
+
+from legal_pages import LEGAL
+LSCRIPT = """<script>{const h=document.getElementById('hdr');const f=()=>h.classList.toggle('on',scrollY>40);addEventListener('scroll',f,{passive:true});f();}</script>"""
+for L in LEGAL:
+    url = DOM + L["slug"] + ".html"
+    ckb = re.search(r'<div class="ckb".*?</div></div>', idx, re.S)
+    out = f"""<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(L['title'])}</title>
+<meta name="description" content="{esc(L['desc'])}">
+<link rel="canonical" href="{url}">
+{fav}
+{head_static}
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+{sub_header}
+<main id="top">
+<section class="sph sm"><div class="w"><div>
+<nav class="bc" aria-label="Хлебные крошки"><a href="index.html">Главная</a><span>/</span>{esc(L['short'])}</nav>
+<span class="cap">Юридический центр «Атлант» · правовая информация</span>
+<h1>{esc(L['h1'])}</h1>
+</div></div></section>
+<section class="lt"><div class="w"><div class="lg">{L['body']}</div></div></section>
+</main>
+{make_footer("index.html")}
+{ckb.group(0) if ckb else ''}
+{LSCRIPT}
+{SLJS}
+</body>
+</html>
+"""
+    open(f"{ROOT}/{L['slug']}.html", "w", encoding="utf-8").write(out)
 
 # 2. main page: cards and footer link to pages
 card_map = {"bankrotstvo": "bankrotstvo-fizicheskih-lic", "rosseti": "rosseti-tehprisoedinenie", "avtoyurist": "avtoyurist", "semeynye": "semeynyy-yurist"}
@@ -208,12 +248,12 @@ for cls in ['pg','cg','tg','rg']:
     idx=re.sub(rf'<div class="{cls}">', f'<div class="{cls}" data-hs>', idx)
 idx=re.sub(r'<style id="v1[78]">.*?</style>\n?','',idx,flags=re.S)
 idx=re.sub(r'<!--sljs-->.*?<!--/sljs-->\n?','',idx,flags=re.S)
-i=idx.rfind('<script>{'); idx=idx[:i]+'<style id="v17">'+SLCSS+'</style>\n<style id="v18">'+PRCSS.replace('IMG/','img/')+'</style>\n'+idx[i:]
+i=idx.rfind('<script>{'); idx=idx[:i]+'<style id="v17">'+SLCSS+'</style>\n<style id="v18">'+PRCSS.replace('IMG/','img/').replace('FONTS/','fonts/')+'</style>\n'+idx[i:]
 idx=idx.replace('</body>','<!--sljs-->'+SLJS+'<!--/sljs-->\n</body>')
 open(f"{ROOT}/index.html", "w", encoding="utf-8").write(idx)
 
 # 3. sitemap + robots
-urls = [DOM] + [DOM + s + ".html" for s in order]
+urls = [DOM] + [DOM + s + ".html" for s in order] + [DOM + L["slug"] + ".html" for L in LEGAL]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
     f"  <url><loc>{u}</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>{'1.0' if u==DOM else '0.8'}</priority></url>\n" for u in urls) + "</urlset>\n"
 open(f"{ROOT}/sitemap.xml", "w").write(sm)
