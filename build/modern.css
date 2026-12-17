@@ -254,3 +254,34 @@ main>section.band.band{padding-bottom:clamp(140px,15vw,270px)!important}
  .faq-more[aria-expanded=true]::after{transform:rotate(-135deg) translateY(-3px)}
 }
 @media(max-width:760px){.faq summary::before{width:34px!important}.faq details p{padding-left:34px!important}.faq summary{gap:10px}}
+/* ===== больше светлого ===== */
+main>section.lt{background:var(--paper)!important;color:var(--navy)}
+main>section.lt.lw{background:#fff!important}
+.lt h2,.lt h3{color:var(--navy)}
+.lt .sh p,.lt>.w>p{color:#5B6475!important}
+/* команда на светлом */
+.lt .tm{background:#fff!important;border:1px solid var(--line)!important}
+.lt.lw .tm{background:var(--paper)!important;border-color:transparent!important}
+.lt .tm h3{color:var(--navy)!important}
+.lt .tm p{color:#5B6475!important}
+.lt .tm .mdl{background:var(--navy)!important}
+.lt .tm .mdl small{color:#8A93A5!important}
+/* подробный блок (карусель) на светлом */
+.lt .sk{background:var(--paper)!important;border:1px solid var(--line)!important}
+.lt .sk:hover{border-color:var(--gold)!important}
+.lt .sk h3 a{color:var(--navy)!important}
+.lt .sk p{color:#5B6475!important}
+.lt .sk li{color:#3A4458!important}
+.lt .sk-n{color:var(--gold2)!important}
+.lt .sk-f em{color:var(--gold2)!important}
+.lt .sk-f a{color:var(--navy)!important;border-bottom-color:var(--gold)!important}
+/* вопросы на светлом */
+.lt .faq details{border-color:var(--line)!important}
+.lt .faq summary{color:var(--navy)!important}
+.lt .faq summary:hover{color:var(--gold2)!important}
+.lt .faq summary::before{color:var(--gold2)!important}
+.lt .faq summary i{color:var(--gold2)!important;box-shadow:inset 0 0 0 1px rgba(176,138,69,.55)!important;border-color:rgba(176,138,69,.55)!important}
+.lt .faq details p{color:#5B6475!important}
+.lt .faq-more{color:var(--gold2)!important;border-color:rgba(176,138,69,.55)!important}
+/* разделитель после светлого блока */
+.seam{background:#0E1B33!important}
