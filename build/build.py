@@ -239,7 +239,9 @@ idx = idx.replace("".join(cols[1]), cols[1][0] + foot_links(order[7:]) + cols[1]
 def card(i,p):
     t=p["h1"].replace(" в Красноярске","").split(":")[0]
     li="".join(f"<li>{esc(x)}</li>" for x in p["when"][:3])
-    return f'<article class="sk"><span class="sk-n">{i:02d}</span><h3><a href="{p["slug"]}.html">{esc(t)}</a></h3><p>{esc(p["lead"])}</p><ul>{li}</ul><div class="sk-f"><em>{esc(p["price"])}</em><a href="{p["slug"]}.html">Подробнее</a></div></article>'
+    return (f'<article class="sk skp" tabindex="0"><img class="sk-i" src="img/{p["img"]}" alt="{esc(t)}" loading="lazy">'
+            f'<div class="sk-b"><span class="sk-n">{i:02d}</span><h3><a href="{p["slug"]}.html">{esc(t)}</a></h3>'
+            f'<div class="sk-x"><p>{esc(p["lead"])}</p><ul>{li}</ul><div class="sk-f"><em>{esc(p["price"])}</em><a href="{p["slug"]}.html">Подробнее</a></div></div></div></article>')
 cards="".join(card(i+1,p) for i,p in enumerate(PAGES))
 idx=re.sub(r'<div class="sg2">.*?</div>(\s*</div></section>)', '<div class="sg2">SEOCARDS</div>\\1', idx, count=1, flags=re.S) if '<!--seo-s-->' not in idx else idx
 idx=idx.replace('<div class="sg2">SEOCARDS</div>','<!--seo-s--><div class="seo-s" data-hs="all">SEOCARDS</div><!--seo-e-->')

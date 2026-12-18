@@ -414,3 +414,35 @@ section.band>.w{position:relative;z-index:1}
 @media(max-width:760px){.wmk{font-size:21vw;letter-spacing:.03em;bottom:-.16em}}
 .wmk{opacity:1!important;top:auto!important;right:auto!important;width:auto!important}
 html body main>section.band.lt::after{display:none!important}
+/* ===== Подробно: карточки с фото, текст при наведении ===== */
+html body .sk.skp{position:relative;overflow:hidden;padding:0!important;height:clamp(380px,46vh,440px);width:clamp(280px,24vw,360px);background:#12284D!important;border:0!important;border-radius:16px!important;display:block}
+.skp .sk-i{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.22,1,.36,1),filter .7s}
+.skp::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(18,40,77,0) 30%,rgba(18,40,77,.55) 60%,rgba(18,40,77,.95) 100%);transition:opacity .6s}
+.skp::after{content:"";position:absolute;inset:0;z-index:1;background:rgba(255,255,255,.93);opacity:0;transition:opacity .6s cubic-bezier(.22,1,.36,1)}
+.skp .sk-b{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:24px 24px 22px;display:flex;flex-direction:column;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.skp .sk-n{color:var(--gold)!important;font:500 13px/1 'Roboto',sans-serif!important;letter-spacing:.16em}
+html body .skp h3{margin:10px 0 0!important;font-size:clamp(22px,1.7vw,27px)!important;line-height:1.12!important}
+html body .skp h3 a{color:#fff!important;transition:color .5s}
+.skp .sk-x{max-height:0;opacity:0;overflow:hidden;transition:max-height .7s cubic-bezier(.22,1,.36,1),opacity .5s .1s}
+html body .skp p{display:block!important;-webkit-line-clamp:unset!important;margin:12px 0 0!important;font-size:14.5px!important;line-height:1.55!important;color:#3E4A60!important}
+html body .skp ul{display:grid!important;gap:6px;margin:12px 0 0!important;padding:0;list-style:none}
+html body .skp li{position:relative;padding-left:16px;font-size:13.5px;line-height:1.45;color:#2A3550!important}
+html body .skp li::before{content:"";position:absolute;left:2px;top:7px;width:5px;height:5px;border-radius:50%;background:var(--blue2)!important;transform:none!important}
+.skp .sk-f{padding-top:14px!important;margin-top:14px!important;border-top:1px solid #DCE5F2}
+html body .skp .sk-f em{color:var(--gold2)!important;margin:0!important}
+html body .skp .sk-f a{margin:0!important;color:var(--blue)!important;border-bottom-color:var(--blue2)!important}
+/* раскрытое состояние: фото осветляется, появляется текст */
+.skp:is(:hover,:focus-within,.on)::after{opacity:1}
+.skp:is(:hover,:focus-within,.on)::before{opacity:0}
+.skp:is(:hover,:focus-within,.on) .sk-i{transform:scale(1.06);filter:saturate(.6)}
+.skp:is(:hover,:focus-within,.on) .sk-x{max-height:360px;opacity:1}
+html body .skp:is(:hover,:focus-within,.on) h3 a{color:#12284D!important}
+.skp:is(:hover,:focus-within,.on) .sk-n{color:var(--blue2)!important}
+@media(hover:none){.skp:hover::after{opacity:0}.skp:hover::before{opacity:1}.skp:hover .sk-x{max-height:0;opacity:0}html body .skp:hover h3 a{color:#fff!important}
+ .skp.on::after{opacity:1}.skp.on::before{opacity:0}.skp.on .sk-x{max-height:360px;opacity:1}html body .skp.on h3 a{color:#12284D!important}}
+@media(max-width:760px){html body .sk.skp{width:80vw;height:440px}}
+html body .lt .skp h3 a{color:#fff!important}
+html body .lt .skp .sk-n{color:var(--gold)!important}
+html body .lt .skp:is(:hover,:focus-within,.on) h3 a{color:#12284D!important}
+html body .lt .skp:is(:hover,:focus-within,.on) .sk-n{color:var(--blue2)!important}
+@media(hover:none){html body .lt .skp:hover:not(.on) h3 a{color:#fff!important}html body .lt .skp:hover:not(.on) .sk-n{color:var(--gold)!important}}
